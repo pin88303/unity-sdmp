@@ -56,6 +56,26 @@ MemoryCaptures/
 
 Ne pas supprimer ni commiter les dossiers de cache Unity générés pendant l'ouverture du projet.
 
+Comme le dépôt contient déjà des fichiers sous `Library/`, retirer ces dossiers suivis de l'index Git sans les supprimer du disque :
+
+```bash
+cd "$HOME/git/unity-sdmp"
+git rm -r --cached --ignore-unmatch Library/ Temp/ obj/ Logs/ UserSettings/ MemoryCaptures/
+
+git diff --cached --quiet || git commit -m "Remove generated Unity cache directories"
+```
+
+Cette opération ne supprime les dossiers que du suivi Git. Unity peut les reconstruire automatiquement lors de la prochaine ouverture.
+
+Vérifier ensuite que les caches sont ignorés :
+
+```bash
+git check-ignore -v Library/LibraryFormatVersion.txt 2>/dev/null || true
+git ls-files Library Temp obj Logs UserSettings MemoryCaptures
+```
+
+La dernière commande ne doit afficher aucun fichier suivi.
+
 ## 3. Nettoyer une copie locale
 
 Le nettoyage peut être effectué après avoir créé la branche Git. Unity peut reconstruire les dossiers supprimés :
